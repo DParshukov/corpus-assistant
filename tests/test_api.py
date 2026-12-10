@@ -181,3 +181,19 @@ def test_compare_uses_independent_sources_and_handles_missing_evidence(client):
     empty = client.post("/api/compare", json={**payload, "question": "Где растёт лаванда?"})
     assert empty.json()["status"] == "insufficient_context"
     assert client.post("/api/compare", json={**payload, "right_id": first}).status_code == 422
+
+
+def test_text_search_drops_weak_results_when_regulation_matches_the_question(client):
+    from scripts.load_examples import load_examples
+
+    load_examples(client.app.state.services.index_document)
+    for rerank in (False, True):
+        for question, filename in [
+            ("За сколько дней подать заявку на отпуск?", "otpusk.md"),
+            ("P1", "support.md"),
+        ]:
+            response = client.post(
+                "/api/search", json={"question": question, "mode": "text", "rerank": rerank}
+            )
+            assert response.status_code == 200
+            assert [hit["filename"] for hit in response.json()] == [filename]

@@ -172,14 +172,24 @@ class SearchDocuments:
         self.min_score = min_score
         self.ranker = ranker
 
-    def execute(self, query: str, options: SearchOptions = SearchOptions()) -> list[Citation]:
+    def execute(
+        self,
+        query: str,
+        options: SearchOptions = SearchOptions(),
+        *,
+        filter_weak_text_matches: bool = False,
+    ) -> list[Citation]:
         limit = self.limit * 4 if options.rerank else self.limit
         if options.mode == "graph":
             hits = self.repository.graph_search(query, limit, options.document_id)
         elif options.mode == "vector":
             hits = self._vector_hits(query, limit, options.document_id)
         elif options.mode == "text":
-            hits = self.repository.search_text(query, limit, options.document_id)
+            if filter_weak_text_matches:
+                limit = self.limit * 4
+            hits = self.repository.search_text(
+                query, limit, options.document_id, filter_weak_matches=filter_weak_text_matches
+            )
         else:
             candidate_limit = max(limit, self.limit * 3)
             vector_hits = self._vector_hits(query, candidate_limit, options.document_id)

@@ -121,7 +121,9 @@ def upload_document(
 @router.post("/search")
 def search(question: Question, services: ServicesDependency) -> list[Citation]:
     start = perf_counter()
-    hits = services.search_documents.execute(question.question, question.search_options())
+    hits = services.search_documents.execute(
+        question.question, question.search_options(), filter_weak_text_matches=True
+    )
     services.workspace.log(
         question.question,
         question.mode,

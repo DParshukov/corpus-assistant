@@ -1,12 +1,23 @@
 import json
 import re
 from dataclasses import replace
+from math import ceil
 from urllib.error import URLError
 from urllib.request import Request, urlopen
 
 from corpus_assistant.domain.errors import ModelUnavailable
 from corpus_assistant.domain.models import Answer, Citation, SearchHit
 from corpus_assistant.infrastructure.local_models import SENTENCE_BOUNDARY, keywords
+
+
+def filter_weak_text_hits(query: str, hits: list[SearchHit]) -> list[SearchHit]:
+    terms = keywords(query)
+    matches = [len(terms & keywords(hit.passage.text)) for hit in hits]
+    best = max(matches, default=0)
+    if best < 2:
+        return hits
+    minimum = ceil(0.75 * best)
+    return [hit for hit, count in zip(hits, matches, strict=True) if count >= minimum]
 
 
 def rank_locally(query: str, hits: list[SearchHit]) -> list[SearchHit]:

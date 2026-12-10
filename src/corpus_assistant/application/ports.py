@@ -66,7 +66,12 @@ class DocumentRepository(Protocol):
     ) -> list[SearchHit]: ...
 
     def search_text(
-        self, query: str, limit: int, document_id: str | None = None
+        self,
+        query: str,
+        limit: int,
+        document_id: str | None = None,
+        *,
+        filter_weak_matches: bool = False,
     ) -> list[SearchHit]: ...
 
 
