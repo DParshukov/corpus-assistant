@@ -42,6 +42,7 @@ from corpus_assistant.domain.models import (
 )
 from corpus_assistant.infrastructure.document_analysis import analysis_chain
 from corpus_assistant.infrastructure.knowledge import extract_edges, graph_scores
+from corpus_assistant.infrastructure.review import filter_weak_text_hits
 
 
 class Base(DeclarativeBase):
@@ -327,16 +328,22 @@ class PostgresDocumentRepository:
         return self._hits(score, limit, document_id, "vector", min_score=min_score)
 
     def search_text(
-        self, query: str, limit: int, document_id: str | None = None
+        self,
+        query: str,
+        limit: int,
+        document_id: str | None = None,
+        *,
+        filter_weak_matches: bool = False,
     ) -> list[SearchHit]:
         words = list(dict.fromkeys(re.findall(r"[^\W_]+", query.casefold())))[:32]
         if not words:
             return []
         terms = func.to_tsquery("russian", " | ".join(words))
         score = func.ts_rank_cd(ChunkRow.search_terms, terms, 32)
-        return self._hits(
+        hits = self._hits(
             score, limit, document_id, "text", condition=ChunkRow.search_terms.bool_op("@@")(terms)
         )
+        return filter_weak_text_hits(query, hits) if filter_weak_matches else hits
 
     def needs_original(self, document_id: str) -> bool:
         with Session(self.engine) as session:
