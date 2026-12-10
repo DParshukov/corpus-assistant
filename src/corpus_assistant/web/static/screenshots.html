@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поиск по скриншоту · Корпус</title>
+  <link rel="icon" href="/static/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/source-viewer.js"></script>
+  <script defer src="/static/screenshots.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner">
+    <a class="brand" href="/">← Корпус</a>
+  </div></header>
+  <main class="dashboard screenshot-page">
+    <div class="intro">
+      <h1>Поиск по скриншоту</h1>
+      <p>Покажите форму или сообщение на экране. «Корпус» прочитает текст и найдёт инструкцию в базе.</p>
+    </div>
+    <div class="screenshot-grid">
+      <section class="query-panel">
+        <h2>Скриншот</h2>
+        <label class="upload" for="screenshot-file">
+          <input type="file" id="screenshot-file" accept="image/png,image/jpeg">
+          <span class="upload-icon" aria-hidden="true">↑</span>
+          <span><strong>Выбрать файл</strong><small>Можно вставить через Ctrl+V или ⌘+V. PNG и JPEG до 8 МБ.</small></span>
+        </label>
+        <img id="screenshot-preview" alt="Предпросмотр скриншота" hidden>
+        <div class="screenshot-actions">
+          <button type="button" class="screenshot-primary" id="recognize" disabled>Распознать текст</button>
+          <button type="button" class="quiet-button" id="example">Загрузить пример</button>
+        </div>
+        <p id="recognition-status" class="note" role="status"></p>
+      </section>
+      <form class="query-panel" id="screenshot-form">
+        <h2>Контекст и вопрос</h2>
+        <label for="screenshot-text">Текст на экране</label>
+        <textarea id="screenshot-text" rows="5" maxlength="2000" required placeholder="Здесь появится распознанный текст. Его можно исправить вручную."></textarea>
+        <label for="screenshot-question">Вопрос</label>
+        <textarea id="screenshot-question" rows="2" minlength="2" maxlength="1000" required placeholder="Что выбрать в поле «Категория»?"></textarea>
+        <button type="submit" class="screenshot-primary" id="find-answer">Найти ответ</button>
+      </form>
+    </div>
+    <section class="result" id="screenshot-result" hidden aria-live="polite">
+      <h2>Ответ по инструкции</h2>
+      <p id="screenshot-answer" class="answer"></p>
+      <div id="screenshot-sources"></div>
+    </section>
+  </main>
+</body>
+</html>

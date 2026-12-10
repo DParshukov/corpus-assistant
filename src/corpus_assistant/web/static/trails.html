@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Поиск по цепочке · Корпус</title>
+  <link rel="icon" href="/static/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/source-viewer.js"></script>
+  <script defer src="/static/trails.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner">
+    <a class="brand" href="/">← Корпус</a>
+  </div></header>
+  <main class="dashboard trail-page">
+    <div class="intro">
+      <h1>Поиск по цепочке</h1>
+      <p>«Корпус» проходит по ссылкам между регламентами и уточняет нужную ветку, если путей несколько.</p>
+    </div>
+    <form class="query-panel" id="trail-form">
+      <label for="trail-question">Вопрос</label>
+      <textarea id="trail-question" rows="2" minlength="2" maxlength="1000" required
+        placeholder="Как возместить личные расходы в командировке?"></textarea>
+      <label for="trail-start">Начальный документ</label>
+      <select id="trail-start"><option value="">Найти автоматически</option></select>
+      <button type="submit" class="screenshot-primary" id="trail-search">Пройти по ссылкам</button>
+    </form>
+    <p id="trail-notice" role="status" aria-live="polite"></p>
+    <section class="result" id="trail-result" hidden>
+      <h2>Путь по документам</h2>
+      <ol id="trail-steps"></ol>
+      <div id="trail-outcome"></div>
+    </section>
+  </main>
+</body>
+</html>
