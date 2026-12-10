@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Граф знаний · Корпус</title>
+  <link rel="icon" href="/static/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/graph.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner">
+    <a class="brand" href="/">← Корпус</a>
+    <a class="analytics-link" href="/analytics">Аналитика</a>
+  </div></header>
+  <main class="dashboard">
+    <div class="intro"><h1>Граф знаний</h1>
+      <p>Выберите тему или нажмите на соседний узел. Под графом показаны связи и подтверждающие фрагменты действующих редакций.</p>
+    </div>
+    <label class="topic-label">Тема <select id="topic"></select></label>
+    <p id="notice" role="status">Получаем связи…</p>
+    <section id="network" hidden aria-label="Связанные темы"></section>
+    <section id="facts"></section>
+  </main>
+</body>
+</html>

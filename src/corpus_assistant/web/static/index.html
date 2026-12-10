@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f5f0">
+  <title>Корпус — корпоративная база знаний</title>
+  <link rel="icon" href="/static/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/source-viewer.js"></script>
+  <script defer src="/static/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Корпус <small>База знаний</small></span>
+      </a>
+      <a class="analytics-link" href="/training">Тренажёр</a>
+      <a class="analytics-link" href="/trails">Цепочка</a>
+      <a class="analytics-link" href="/forms">Бланки</a>
+      <a class="analytics-link" href="/screenshots">Поиск по скриншоту</a>
+      <a class="analytics-link" href="/graph">Граф знаний</a>
+      <a class="analytics-link" href="/analytics">Аналитика</a>
+      <span class="status" id="app-status" role="status">Подключение…</span>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="library" aria-labelledby="library-title">
+      <section class="chat-list">
+        <div class="library-head"><h2>Диалоги</h2><button id="new-chat" type="button">+ Новый</button></div>
+        <div id="chat-items"></div>
+      </section>
+      <div class="library-head">
+        <h2 id="library-title">Документы</h2>
+        <span class="count" id="document-count" aria-label="Количество документов">0</span>
+      </div>
+      <label class="upload" for="upload-file">
+        <input type="file" id="upload-file" accept=".txt,.md,.pdf,.docx">
+        <span class="upload-icon" aria-hidden="true">↑</span>
+        <span><strong>Загрузить файл</strong><small>PDF, DOCX, MD, TXT · до 10 МБ</small></span>
+      </label>
+      <p class="feedback" id="upload-feedback" role="status" hidden></p>
+      <p class="library-empty" id="library-empty">Здесь появятся загруженные документы.</p>
+      <ul class="document-list" id="document-list"></ul>
+    </aside>
+
+    <main>
+      <div class="intro">
+        <h1>Поиск по документам</h1>
+        <p>Задайте вопрос о регламенте, инструкции или процессе. В ответе будут ссылки на фрагменты документов.</p>
+      </div>
+
+      <section id="history" hidden aria-label="История диалога"></section>
+      <form class="query-panel" id="query-form">
+        <fieldset class="modes">
+          <legend class="sr-only">Режим запроса</legend>
+          <label><input type="radio" name="mode" value="ask" checked><span>Ответ с источниками</span></label>
+          <label><input type="radio" name="mode" value="search"><span>Поиск фрагментов</span></label>
+          <label><input type="radio" name="mode" value="compare"><span>Сравнить документы</span></label>
+        </fieldset>
+        <div class="search-controls">
+          <div>
+            <label for="document-filter">Документ</label>
+            <select id="document-filter">
+              <option value="">Все документы</option>
+            </select>
+          </div>
+          <div id="second-filter" hidden>
+            <label for="second-document">Второй документ</label>
+            <select id="second-document">
+              <option value="">Выберите документ</option>
+            </select>
+          </div>
+          <div>
+            <label for="search-mode">Способ поиска</label>
+            <select id="search-mode">
+              <option value="hybrid">Гибридный</option>
+              <option value="text">По словам</option>
+              <option value="graph">По графу знаний</option>
+              <option value="vector">По векторам</option>
+            </select>
+          </div>
+        </div>
+        <label class="rerank"><input id="rerank" type="checkbox" checked> Повторно ранжировать фрагменты</label>
+        <label class="sr-only" for="question">Ваш вопрос</label>
+        <textarea id="question" name="question" required minlength="2" maxlength="1000" rows="3"
+                  aria-describedby="question-hint"
+                  placeholder="Например, за сколько дней подать заявку на отпуск?"></textarea>
+        <div class="query-footer">
+          <small id="question-hint">Ctrl или ⌘ + Enter</small>
+          <button type="submit" id="query-button">Ответить <span aria-hidden="true">↗</span></button>
+        </div>
+      </form>
+
+      <section id="result" class="result" aria-live="polite" aria-labelledby="result-title" hidden>
+        <h2 id="result-title"></h2>
+        <p id="asked" hidden></p>
+        <div id="plan"></div>
+        <div class="answer" id="answer" hidden></div>
+        <div id="comparison" hidden></div>
+        <div id="sources"></div>
+        <div id="rating"></div>
+      </section>
+    </main>
+  </div>
+
+  <dialog id="similar-upload" aria-labelledby="similar-title">
+    <h2 id="similar-title">Найдены похожие документы</h2>
+    <p id="similar-filename"></p>
+    <form method="dialog" id="similar-options">
+      <fieldset id="similar-candidates"><legend>Действующие версии</legend></fieldset>
+      <div class="similar-actions">
+        <button value="cancel" class="quiet-button">Отмена</button>
+        <button value="separate" class="quiet-button">Загрузить отдельно</button>
+        <button value="revision" class="screenshot-primary">Загрузить как редакцию</button>
+      </div>
+    </form>
+  </dialog>
+  <dialog id="profile">
+    <form method="dialog"><button class="close" aria-label="Закрыть">×</button></form>
+    <div id="profile-content"></div>
+  </dialog>
+  <footer class="footer"><a href="/docs">Документация API ↗</a></footer>
+</body>
+</html>

@@ -1,0 +1,21 @@
+[
+  {"question": "За сколько дней подать заявку на отпуск?", "filename": "otpusk.md", "answer_contains": "14 календарных дней"},
+  {"question": "Кто согласует отпуск?", "filename": "otpusk.md", "answer_contains": "непосредственный руководитель и отдел кадров"},
+  {"question": "Где оформить заявку на VPN?", "filename": "it-access.md", "answer_contains": "в сервисе поддержки"},
+  {"question": "Обязательна ли двухфакторная аутентификация для VPN?", "filename": "it-access.md", "answer_contains": "обязательна двухфакторная аутентификация"},
+  {"question": "Когда сдать авансовый отчёт о командировке?", "filename": "expenses.md", "answer_contains": "пяти рабочих дней после возвращения"},
+  {"question": "Какие чеки приложить к отчёту о командировке?", "filename": "expenses.md", "answer_contains": "билеты, кассовые чеки"},
+  {"question": "Кто выдаёт рабочий ноутбук?", "filename": "onboarding.md", "answer_contains": "IT-служба"},
+  {"question": "Кто назначает наставника для нового сотрудника?", "filename": "onboarding.md", "answer_contains": "руководитель подразделения"},
+  {"question": "Какой срок первой реакции на инцидент P1?", "filename": "support.md", "answer_contains": "15 минут"},
+  {"question": "Как часто команда сообщает о ходе устранения инцидента P1?", "filename": "support.md", "answer_contains": "каждые 30 минут"},
+  {"question": "Как рассчитать массу Юпитера?"},
+  {"question": "Где растёт лаванда?"},
+  {"question": "Какова максимальная продолжительность планового отпуска?"},
+  {"question": "За сколько часов нужно отменить бронь переговорной?", "filename": "meeting-rooms.md", "answer_contains": "за 2 часа"},
+  {"question": "Кто согласует гостевой пропуск?", "filename": "guest-pass.txt", "answer_contains": "администратор офиса"},
+  {"question": "Через какой раздел оформить закупку лицензии?", "filename": "software-purchase.md", "answer_contains": "Программное обеспечение"},
+  {"question": "Как долго хранить закрытые договоры в архиве?", "filename": "archive-policy.md", "answer_contains": "пять лет"},
+  {"question": "Кто выдаёт оригиналы архивных договоров?", "filename": "archive-policy.md", "answer_contains": "ответственный за архив"},
+  {"question": "Какой штраф за опоздание с гостевым пропуском?"}
+]

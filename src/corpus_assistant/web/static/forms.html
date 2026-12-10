@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Бланки заявок · Корпус</title>
+  <link rel="icon" href="/static/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/source-viewer.js"></script>
+  <script defer src="/static/forms.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner">
+    <a class="brand" href="/">← Корпус</a>
+  </div></header>
+  <main class="dashboard form-page">
+    <div class="intro">
+      <h1>Бланки заявок</h1>
+      <p>Выберите шаблон, заполните поля и скачайте заявку в Word.</p>
+    </div>
+    <form class="query-panel" id="request-form">
+      <label for="template">Шаблон</label>
+      <select id="template" disabled></select>
+      <aside class="form-guidance" id="form-guidance" hidden></aside>
+      <div id="request-fields"></div>
+      <button type="submit" class="screenshot-primary" id="download" disabled>Скачать DOCX</button>
+      <p id="form-status" role="status"></p>
+    </form>
+  </main>
+</body>
+</html>

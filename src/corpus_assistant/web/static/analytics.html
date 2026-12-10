@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Аналитика · Корпус</title>
+  <link rel="icon" href="/static/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/analytics.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner">
+    <a class="brand" href="/">← Корпус</a>
+    <button id="refresh" class="status">Обновить</button>
+  </div></header>
+  <main class="dashboard">
+    <div class="intro"><h1>Аналитика</h1>
+      <p>Запросы к текущей базе знаний за всё время. Учитываются вопросы, поиск фрагментов и сравнения.</p>
+    </div>
+    <p id="notice" role="status">Загружаем данные…</p>
+    <div id="metrics"></div>
+    <section class="result"><h2>Способы поиска</h2>
+      <div class="table-wrap"><table>
+        <thead><tr><th>Режим</th><th>Запросы</th><th>С результатом</th><th>Среднее время</th><th>Совпадение слов</th></tr></thead>
+        <tbody id="modes"></tbody>
+      </table></div>
+      <p class="note">Совпадение слов показывает, какая доля значимых слов вопроса встретилась в источниках после обработки словоформ. Это ориентир для проверки релевантности.</p>
+    </section>
+    <div class="panels">
+      <section class="result"><h2>Частые источники</h2><ol id="popular"></ol></section>
+      <section class="result"><h2>Без полного ответа</h2><ul id="missing"></ul></section>
+    </div>
+    <section class="result"><h2>Последние комментарии</h2><ul id="reviews"></ul></section>
+  </main>
+</body>
+</html>

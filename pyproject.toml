@@ -1,0 +1,53 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "corpus-assistant"
+version = "1.0.0"
+description = "Corporate document search and grounded answers"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "fastapi>=0.116,<1",
+  "langchain-core>=1,<2",
+  "langchain-text-splitters>=1,<2",
+  "langgraph>=1,<2",
+  "langgraph-checkpoint-postgres>=3,<4",
+  "langsmith>=0.6,<1",
+  "lxml>=6,<7",
+  "pgvector>=0.3.6,<1",
+  "pillow>=12,<14",
+  "psycopg[binary]>=3.2,<4",
+  "pydantic>=2.10,<3",
+  "pydantic-settings>=2.10,<3",
+  "pypdf>=6,<7",
+  "python-docx>=1.2,<2",
+  "python-multipart>=0.0.22,<1",
+  "snowballstemmer>=3,<4",
+  "sqlalchemy>=2.0.36,<2.1",
+  "uvicorn>=0.35,<1",
+]
+
+[project.optional-dependencies]
+openai = ["langchain-openai>=1,<2", "openai>=2,<4"]
+
+[dependency-groups]
+dev = ["httpx>=0.28,<1", "pytest>=8.4,<10", "ruff>=0.13,<1"]
+
+[[tool.uv.index]]
+url = "https://pypi.org/simple"
+default = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/corpus_assistant"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]

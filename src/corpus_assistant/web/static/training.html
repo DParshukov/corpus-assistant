@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тренажёр · Корпус</title>
+  <link rel="icon" href="/static/favicon.png" type="image/png">
+  <link rel="stylesheet" href="/static/styles.css">
+  <script defer src="/static/source-viewer.js"></script>
+  <script defer src="/static/training.js"></script>
+</head>
+<body>
+  <header class="topbar"><div class="topbar-inner">
+    <a class="brand" href="/">← Корпус</a>
+  </div></header>
+  <main class="dashboard training-page">
+    <div class="intro">
+      <h1>Тренажёр регламентов</h1>
+      <p>Решайте рабочие ситуации и сверяйте ответы с источниками.</p>
+    </div>
+    <nav class="training-switch" aria-label="Разделы тренажёра">
+      <button id="open-run" type="button" class="quiet-button" aria-pressed="true">Прохождение</button>
+      <button id="open-catalog" type="button" class="quiet-button" aria-pressed="false">Конструктор заданий</button>
+    </nav>
+    <p id="training-status" role="status" aria-live="polite"></p>
+    <section id="training-play">
+      <form class="query-panel training-controls" id="start-training">
+        <div>
+          <label for="training-mode">Режим</label>
+          <select name="mode" id="training-mode">
+            <option value="practice">Тренировка</option>
+            <option value="exam">Проверка знаний</option>
+          </select>
+        </div>
+        <div>
+          <label for="training-topic">Тема</label>
+          <select name="topic" id="training-topic"><option value="">Все темы</option></select>
+        </div>
+        <label>Заданий<input name="count" type="number" min="1" max="10" value="4" required></label>
+        <button type="submit" class="screenshot-primary">Начать</button>
+      </form>
+      <section id="training-result" class="result" aria-live="polite" hidden></section>
+    </section>
+    <section id="training-catalog" hidden>
+      <div class="training-columns">
+        <section class="result">
+          <h2>Задания</h2>
+          <div id="exercise-list"></div>
+        </section>
+        <form class="query-panel" id="exercise-form">
+          <h2 id="editor-title">Новое задание</h2>
+          <div class="training-controls">
+            <label>Название<input name="title" minlength="2" maxlength="100" required></label>
+            <label>Тема<input name="topic" minlength="2" maxlength="60" required></label>
+          </div>
+          <label>Вопрос<textarea name="question" rows="2" minlength="2" maxlength="600" required></textarea></label>
+          <label>Эталоны ответа, по одному на строку<textarea name="answers" rows="3" required></textarea></label>
+          <label>Объяснение<textarea name="explanation" rows="2" minlength="2" maxlength="1000" required></textarea></label>
+          <div class="training-controls">
+            <div>
+              <label for="exercise-document">Документ</label>
+              <select name="document_id" id="exercise-document" required></select>
+            </div>
+            <div>
+              <label for="exercise-chunk">Фрагмент</label>
+              <select name="chunk" id="exercise-chunk" required></select>
+            </div>
+          </div>
+          <details id="exercise-preview" class="source" hidden>
+            <summary>Текст фрагмента</summary>
+            <p id="exercise-excerpt"></p>
+            <button type="button" id="take-quote" class="quiet-button">Вставить выделенный текст</button>
+          </details>
+          <label>Дословная цитата<textarea name="quote" rows="3" minlength="12" maxlength="1000" required></textarea></label>
+          <button type="submit" class="screenshot-primary">Сохранить задание</button>
+          <button type="button" id="clear-exercise" class="quiet-button">Новое задание</button>
+        </form>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
